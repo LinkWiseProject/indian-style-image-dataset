@@ -4,13 +4,29 @@
 
 # 印度建筑与文化风格高清图像数据集
 
+### **全量 29,730 张原生 ≥2048px 高清原图 · 62.17 GiB · 5 大风格 · 48 列结构化字段**
+
 全量短边 ≥2048 像素、开放许可的印度建筑与文化风格高清图像数据集，配备 48 列结构化标注与客观属性标签。
 
-[![全量规模](https://img.shields.io/badge/%E5%85%A8%E9%87%8F%E6%95%B0%E6%8D%AE%E9%9B%86-29%2C730%20%E5%BC%A0%20%28%3E%3D2048px%29-blue)](DOCS_zh.md)
-[![仓库样例](https://img.shields.io/badge/GitHub%20Demo-25%20%E5%BC%A0%E6%A0%B7%E4%BE%8B-brightgreen)](#发布层级对比)
+[![全量规模](https://img.shields.io/badge/%E5%85%A8%E9%87%8F%E8%A7%84%E6%A8%A1-29%2C730%20%E5%BC%A0%20%C2%B7%2062.17%20GiB-0969DA)](DOCS_zh.md)
+[![原生分辨率](https://img.shields.io/badge/%E5%8E%9F%E7%94%9F%E5%88%86%E8%BE%A8%E7%8E%87-%3E%3D2048px%20%28%E5%9D%87%E5%80%BC%203834x2821%29-1F883D)](#全量统计与风格分布)
+[![仓库样例](https://img.shields.io/badge/%E6%9C%AC%E4%BB%93%E5%86%85%E5%AE%B9-25%20%E5%BC%A0%E6%A0%B7%E4%BE%8B%20Demo-6E7781)](#发布层级对比)
 [![代码协议](https://img.shields.io/badge/%E4%BB%A3%E7%A0%81%E5%8D%8F%E8%AE%AE-MIT-lightgrey)](LICENSE)
 [![数据协议](https://img.shields.io/badge/%E5%9B%BE%E7%89%87%E5%8D%8F%E8%AE%AE-%E5%A4%9A%E8%AE%B8%E5%8F%AF%20CC%20%E6%B1%87%E7%BC%96-orange)](DATA_LICENSE_zh.md)
-[![姊妹仓库](https://img.shields.io/badge/%E5%A7%8A%E5%A6%B9%E4%BB%93%E5%BA%93-%E8%8B%B1%E4%BC%A6%E9%A3%8E%E6%95%B0%E6%8D%AE%E9%9B%86-purple)](https://github.com/LinkWiseProject/british-style-image-dataset/blob/main/README_zh.md)
+[![姊妹仓库](https://img.shields.io/badge/%E5%A7%8A%E5%A6%B9%E4%BB%93%E5%BA%93-%E8%8B%B1%E4%BC%A6%E9%A3%8E%E6%95%B0%E6%8D%AE%E9%9B%86%EF%BC%88%E5%8F%8C%E5%BA%93%E5%90%88%E8%AE%A1%2047%2C256%20%E5%BC%A0%EF%BC%89-8250DF)](https://github.com/LinkWiseProject/british-style-image-dataset/blob/main/README_zh.md)
+
+<table>
+  <tr>
+    <td align="center"><b>全量数据规模</b><br/><h3>29,730 张</h3><sub>62.17 GiB 未缩放原图</sub></td>
+    <td align="center"><b>原生分辨率</b><br/><h3>&ge; 2048 像素</h3><sub>平均 3834 &times; 2821</sub></td>
+    <td align="center"><b>结构化体系</b><br/><h3>5 风格 &middot; 48 字段</h3><sub>客观标签与 FTS5 全文检索</sub></td>
+    <td align="center"><b>双库系列合计</b><br/><h3>47,256 张</h3><sub>英印双库总计 101.40 GiB</sub></td>
+  </tr>
+</table>
+
+<sub><b>发布范围说明：</b>本 GitHub 仓库为轻量 <b>25 张展示 Demo</b> 与完整字段/工具规范；全量 <b>29,730 张（62.17 GiB）</b> 完整数据集独立托管（详见 <a href="#发布层级对比">发布层级对比</a>）。</sub>
+
+<br/>
 
 **[视觉预览](#视觉预览)** · **[发布层级](#发布层级对比)** · **[全量统计](#全量统计与风格分布)** · **[仓库结构](#仓库结构)** · **[字段样例](#标注字段示例)** · **[快速上手](#快速上手)** · **[字段手册](DOCS_zh.md)** · **[数据集说明书](DATASHEET_zh.md)** · **[更新日志](CHANGELOG_zh.md)**
 

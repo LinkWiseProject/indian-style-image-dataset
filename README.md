@@ -4,13 +4,29 @@
 
 # Indian Architectural & Cultural Style Image Dataset
 
+### **29,730 Native >=2048px Photographs · 62.17 GiB · 5 Styles · 48 Metadata Fields**
+
 High-resolution (>=2048px), open-licensed Indian architectural & cultural style photographs with 48 structured metadata fields and objective attribute tags.
 
-[![Full Scale](https://img.shields.io/badge/Full%20Dataset-29%2C730%20images%20%28%3E%3D2048px%29-blue)](DOCS.md)
-[![Demo Included](https://img.shields.io/badge/GitHub%20Demo-25%20samples-brightgreen)](#dataset-tiers)
-[![Code License](https://img.shields.io/badge/Code%20License-MIT-lightgrey)](LICENSE)
-[![Data License](https://img.shields.io/badge/Data%20License-Multi--CC-orange)](DATA_LICENSE.md)
-[![Sister Dataset](https://img.shields.io/badge/Sister%20Repo-British%20Style%20Dataset-purple)](https://github.com/LinkWiseProject/british-style-image-dataset)
+[![Full Scale](https://img.shields.io/badge/Full%20Collection-29%2C730%20Images%20%C2%B7%2062.17%20GiB-0969DA)](DOCS.md)
+[![Resolution](https://img.shields.io/badge/Resolution-Native%20%3E%3D2048px%20%28avg%203834x2821%29-1F883D)](#statistics--distribution)
+[![Demo Included](https://img.shields.io/badge/This%20Repo-25--Image%20Demo-6E7781)](#dataset-tiers)
+[![Code License](https://img.shields.io/badge/Code-MIT-lightgrey)](LICENSE)
+[![Data License](https://img.shields.io/badge/Images-Multi--CC-orange)](DATA_LICENSE.md)
+[![Sister Dataset](https://img.shields.io/badge/Sister%20Repo-British%20Style%20Dataset%20%2847%2C256%20Series%20Total%29-8250DF)](https://github.com/LinkWiseProject/british-style-image-dataset)
+
+<table>
+  <tr>
+    <td align="center"><b>Full Collection Scale</b><br/><h3>29,730 Images</h3><sub>62.17 GiB unmodified JPEGs</sub></td>
+    <td align="center"><b>Native Resolution</b><br/><h3>&gt;= 2048px</h3><sub>Avg 3834 &times; 2821 px</sub></td>
+    <td align="center"><b>Structured Schema</b><br/><h3>5 Styles &middot; 48 Fields</h3><sub>Objective tags &amp; FTS5 index</sub></td>
+    <td align="center"><b>Series Total (IN + UK)</b><br/><h3>47,256 Images</h3><sub>101.40 GiB across 2 repos</sub></td>
+  </tr>
+</table>
+
+<sub><b>Scope Note:</b> This public GitHub repository hosts a lightweight <b>25-image showcase demo</b> and the complete schema/tooling; the full <b>29,730-image (62.17 GiB)</b> dataset is maintained separately (see <a href="#dataset-tiers">Dataset Tiers</a>).</sub>
+
+<br/>
 
 **[Visual Preview](#visual-preview)** · **[Dataset Tiers](#dataset-tiers)** · **[Statistics](#statistics--distribution)** · **[Repository Structure](#repository-structure)** · **[Quick Start](#quick-start)** · **[Schema](DOCS.md)** · **[Datasheet](DATASHEET.md)** · **[Changelog](CHANGELOG.md)**
 
