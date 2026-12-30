@@ -2,7 +2,7 @@
 
 <div align="center">
 
-# Indian Architectural & Cultural Style Image Dataset
+# 印度建筑与文化风格数据集 | Indian Architectural & Cultural Style Image Dataset
 
 ### **29,730 Native >=2048px Photographs · 62.17 GiB · 5 Styles · 48 Metadata Fields**
 
