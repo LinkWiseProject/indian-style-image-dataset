@@ -1,246 +1,350 @@
 {
   "schema_version": "1.0.0",
   "description": "Objective metadata schema for high-resolution cultural and architectural style image datasets.",
+  "description_zh": "高分辨率文化与建筑风格图像数据集的客观元数据字段规范。",
   "columns": [
     {
       "name": "image",
+      "label_zh": "原图字节（仅 HF Parquet）",
       "type": "Image (HF Parquet only: struct<bytes, path>)",
-      "description": "Original unmodified >=2048px JPEG bytes"
+      "description": "Original unmodified >=2048px JPEG bytes",
+      "description_zh": "原始未缩放 ≥2048 像素 JPEG 图像字节（仅 Hugging Face Parquet 版本包含）"
     },
     {
       "name": "image_uid",
+      "label_zh": "图像唯一标识",
       "type": "string",
-      "description": "Unique identifier (<country>:<candidate_id>)"
+      "description": "Unique identifier (<country>:<candidate_id>)",
+      "description_zh": "全局唯一主键，格式为 <country>:<candidate_id>"
     },
     {
       "name": "country",
+      "label_zh": "国家标识",
       "type": "string",
-      "description": "Country subset (india or britain)"
+      "description": "Country subset (india or britain)",
+      "description_zh": "所属国家子集（india 或 britain）"
     },
     {
       "name": "candidate_id",
+      "label_zh": "原始候选编号",
       "type": "string",
-      "description": "Source catalog identifier"
+      "description": "Source catalog identifier",
+      "description_zh": "原始采集编目编号"
     },
     {
       "name": "primary_style",
+      "label_zh": "主风格",
       "type": "string",
-      "description": "Primary architectural/cultural style label"
+      "description": "Primary architectural/cultural style label",
+      "description_zh": "主建筑或文化风格标签（5 类）"
     },
     {
       "name": "secondary_styles",
+      "label_zh": "次风格列表",
       "type": "list<string>",
-      "description": "Optional secondary style influences"
+      "description": "Optional secondary style influences",
+      "description_zh": "可选的次要风格影响列表"
+    },
+    {
+      "name": "preview_path",
+      "label_zh": "预览图相对路径",
+      "type": "string",
+      "description": "Relative JPEG path (preview_path in 1280px GitHub demo; image_path in >=2048px full release)",
+      "description_zh": "图像相对路径（GitHub 轻仓库为 1280px 预览路径，完整版为 ≥2048px 原图路径）"
     },
     {
       "name": "width",
+      "label_zh": "原图宽度",
       "type": "int32",
-      "description": "Original image width in pixels"
+      "description": "Original image width in pixels",
+      "description_zh": "原始未缩放图像宽度（像素）"
     },
     {
       "name": "height",
+      "label_zh": "原图高度",
       "type": "int32",
-      "description": "Original image height in pixels"
+      "description": "Original image height in pixels",
+      "description_zh": "原始未缩放图像高度（像素）"
     },
     {
       "name": "aspect_ratio",
+      "label_zh": "宽高比",
       "type": "float64",
-      "description": "width / height"
+      "description": "width / height",
+      "description_zh": "原图宽高比（width / height）"
     },
     {
       "name": "orientation",
+      "label_zh": "画幅方向",
       "type": "string",
-      "description": "landscape, portrait, or square"
+      "description": "landscape, portrait, or square",
+      "description_zh": "画幅方向：landscape（横幅）、portrait（竖幅）、square（方幅）"
     },
     {
       "name": "bytes",
+      "label_zh": "原图字节大小",
       "type": "int64",
-      "description": "Original JPEG byte size"
+      "description": "Original JPEG byte size",
+      "description_zh": "原始 JPEG 文件字节数"
     },
     {
       "name": "sha256",
+      "label_zh": "SHA-256 校验值",
       "type": "string",
-      "description": "SHA-256 hash of original JPEG bytes"
+      "description": "SHA-256 hash of original JPEG bytes",
+      "description_zh": "原始 JPEG 文件的 SHA-256 摘要，用于精确去重与完整性校验"
     },
     {
       "name": "phash",
+      "label_zh": "感知哈希",
       "type": "string",
-      "description": "64-bit perceptual hash hex"
+      "description": "64-bit perceptual hash hex",
+      "description_zh": "64 位十六进制感知哈希，用于近重复检索"
     },
     {
       "name": "dhash",
+      "label_zh": "差异哈希",
       "type": "string",
-      "description": "64-bit difference hash hex"
+      "description": "64-bit difference hash hex",
+      "description_zh": "64 位十六进制差异哈希，辅助近重复筛查"
     },
     {
       "name": "has_people",
+      "label_zh": "画面是否有人",
       "type": "bool",
-      "description": "Whether any person is visible in frame (True if people_count != 0)"
+      "description": "Whether any person is visible in frame (True if people_count != 0)",
+      "description_zh": "画面中是否可见人物（people_count 不为 0 时为 true）"
     },
     {
       "name": "people_count",
+      "label_zh": "可见人数",
       "type": "int32",
-      "description": "0 = none, >0 = visible count, -1 = crowd/uncounted"
+      "description": "0 = none, >0 = visible count, -1 = crowd/uncounted",
+      "description_zh": "画面可见人数：0 为无人，正整数为估算人数，-1 为人群或无法逐一计数"
     },
     {
       "name": "people_identifiable",
+      "label_zh": "人物可辨认性",
       "type": "string",
-      "description": "false or uncertain (close-up identifiable portraits excluded)"
+      "description": "false or uncertain (close-up identifiable portraits excluded)",
+      "description_zh": "人物面部可辨认状态：false（不可辨认/无人）或 uncertain（远景/背影不确定）；近景清晰肖像已剔除"
     },
     {
       "name": "face_box_count",
+      "label_zh": "人脸检测框数",
       "type": "int32",
-      "description": "Face detector candidate box count (may include statues or distant small figures)"
+      "description": "Face detector candidate box count (may include statues or distant small figures)",
+      "description_zh": "本地人脸检测器检出的候选框数量（可能包含雕塑、壁画或远景小人）"
     },
     {
       "name": "face_detector_flagged",
+      "label_zh": "是否触发人脸框提示",
       "type": "bool",
-      "description": "True when face_box_count > 0"
+      "description": "True when face_box_count > 0",
+      "description_zh": "face_box_count 大于 0 时为 true，便于下游按需严格过滤"
     },
     {
       "name": "scene",
+      "label_zh": "场景类型",
       "type": "string",
-      "description": "Scene category (building_exterior, interior, street, garden, rural, craft, etc.)"
+      "description": "Scene category (building_exterior, interior, street, garden, rural, craft, etc.)",
+      "description_zh": "画面场景类别（建筑外观、室内、街景、花园、乡村、工艺等）"
     },
     {
       "name": "subject",
+      "label_zh": "画面主体",
       "type": "string",
-      "description": "Concise main subject description"
+      "description": "Concise main subject description",
+      "description_zh": "画面主体简明描述（英文）"
     },
     {
       "name": "caption",
+      "label_zh": "详细画面描述",
       "type": "string",
-      "description": "Detailed English visual caption"
+      "description": "Detailed English visual caption",
+      "description_zh": "模型生成的详细英文图文描述"
     },
     {
       "name": "clothing",
+      "label_zh": "服饰信息",
       "type": "string",
-      "description": "Visible clothing note or none"
+      "description": "Visible clothing note or none",
+      "description_zh": "可见服饰说明，无则为 none"
     },
     {
       "name": "weather",
+      "label_zh": "天气状况",
       "type": "string",
-      "description": "sunny, overcast, rain, fog, snow, or not_observable"
+      "description": "sunny, overcast, rain, fog, snow, or not_observable",
+      "description_zh": "天气状况：晴、阴、雨、雾、雪或室内不可观测"
     },
     {
       "name": "action",
+      "label_zh": "动作行为",
       "type": "string",
-      "description": "Visible activity or none"
+      "description": "Visible activity or none",
+      "description_zh": "画面中可见动作行为，无则为 none"
     },
     {
       "name": "state",
+      "label_zh": "物体/建筑状态",
       "type": "string",
-      "description": "Physical/visual condition of subject"
+      "description": "Physical/visual condition of subject",
+      "description_zh": "主体物理或视觉状态说明"
     },
     {
       "name": "shot",
+      "label_zh": "景别",
       "type": "string",
-      "description": "wide, medium, close, or detail"
+      "description": "wide, medium, close, or detail",
+      "description_zh": "拍摄景别：全景、中景、近景或细部特写"
     },
     {
       "name": "angle",
+      "label_zh": "机位角度",
       "type": "string",
-      "description": "eye_level, low, high, or aerial"
+      "description": "eye_level, low, high, or aerial",
+      "description_zh": "拍摄机位：平视、仰拍、俯拍或航拍"
     },
     {
       "name": "composition",
+      "label_zh": "构图描述",
       "type": "string",
-      "description": "Visual framing and composition description"
+      "description": "Visual framing and composition description",
+      "description_zh": "构图方式与视觉结构描述（英文）"
     },
     {
       "name": "light",
+      "label_zh": "光照条件",
       "type": "string",
-      "description": "daylight, diffuse_daylight, warm_artificial, mixed, or night"
+      "description": "daylight, diffuse_daylight, warm_artificial, mixed, or night",
+      "description_zh": "光照类型：自然日光、漫射日光、暖色人工光、混合光或夜间"
     },
     {
       "name": "effects",
+      "label_zh": "镜头与光学效果",
       "type": "string",
-      "description": "Optical/lens effects or none"
+      "description": "Optical/lens effects or none",
+      "description_zh": "可见光学或镜头效果，无则为 none"
     },
     {
       "name": "colors",
+      "label_zh": "主色调列表",
       "type": "list<string>",
-      "description": "Dominant color palette terms"
+      "description": "Dominant color palette terms",
+      "description_zh": "画面主色调词汇列表"
     },
     {
       "name": "props",
+      "label_zh": "画面元素/道具",
       "type": "list<string>",
-      "description": "Notable secondary objects/elements"
+      "description": "Notable secondary objects/elements",
+      "description_zh": "画面中次要可见物体与元素列表"
     },
     {
       "name": "style_evidence",
+      "label_zh": "风格判定视觉依据",
       "type": "list<string>",
-      "description": "Visual evidence supporting primary_style"
+      "description": "Visual evidence supporting primary_style",
+      "description_zh": "支持主风格归类的具体视觉特征依据列表"
     },
     {
       "name": "aesthetic",
+      "label_zh": "审美评分",
       "type": "int32",
-      "description": "Model aesthetic score (3-5)"
+      "description": "Model aesthetic score (3-5)",
+      "description_zh": "视觉模型审美预评分（3 至 5 分）"
     },
     {
       "name": "style_fit",
+      "label_zh": "风格契合度评分",
       "type": "int32",
-      "description": "Model style-fit score (3-5)"
+      "description": "Model style-fit score (3-5)",
+      "description_zh": "视觉模型风格契合度预评分（3 至 5 分）"
     },
     {
       "name": "geo_source",
+      "label_zh": "地理核验来源",
       "type": "string",
-      "description": "Geographic verification basis: source_record, gps_in_country, or metadata_only"
+      "description": "Geographic verification basis: source_record, gps_in_country, or metadata_only",
+      "description_zh": "拍摄地核验客观依据：来源档案核实、GPS 坐标境内核实、元数据排外保留"
     },
     {
       "name": "has_gps",
+      "label_zh": "是否带 GPS 坐标",
       "type": "bool",
-      "description": "Whether EXIF/source GPS coordinates exist"
+      "description": "Whether EXIF/source GPS coordinates exist",
+      "description_zh": "照片来源或 EXIF 中是否附带经纬度坐标"
     },
     {
       "name": "gps_lat",
+      "label_zh": "纬度",
       "type": "float64",
-      "description": "Latitude (nullable)"
+      "description": "Latitude (nullable)",
+      "description_zh": "十进制度纬度（无坐标时为空）"
     },
     {
       "name": "gps_lon",
+      "label_zh": "经度",
       "type": "float64",
-      "description": "Longitude (nullable)"
+      "description": "Longitude (nullable)",
+      "description_zh": "十进制度经度（无坐标时为空）"
     },
     {
       "name": "license",
+      "label_zh": "开源许可简称",
       "type": "string",
-      "description": "Per-image Creative Commons license short name"
+      "description": "Per-image Creative Commons license short name",
+      "description_zh": "单图对应的知识共享许可简称（如 CC BY-SA 4.0、CC0）"
     },
     {
       "name": "license_url",
+      "label_zh": "许可协议链接",
       "type": "string",
-      "description": "Per-image license URL"
+      "description": "Per-image license URL",
+      "description_zh": "单图对应许可协议的官方链接"
     },
     {
       "name": "attribution",
+      "label_zh": "作者署名",
       "type": "string",
-      "description": "Original photographer/author credit"
+      "description": "Original photographer/author credit",
+      "description_zh": "原始摄影师或创作者署名"
     },
     {
       "name": "source_title",
+      "label_zh": "来源文件标题",
       "type": "string",
-      "description": "Source file title"
+      "description": "Source file title",
+      "description_zh": "来源平台的原始文件标题"
     },
     {
       "name": "source_url",
+      "label_zh": "来源页面链接",
       "type": "string",
-      "description": "Source web page URL"
+      "description": "Source web page URL",
+      "description_zh": "来源平台的原始网页链接"
     },
     {
       "name": "annotation_model",
+      "label_zh": "预标注模型",
       "type": "string",
-      "description": "Vision-language model that produced the annotation"
+      "description": "Vision-language model that produced the annotation",
+      "description_zh": "生成结构化标注的视觉大模型名称"
     },
     {
       "name": "annotated_at",
+      "label_zh": "标注时间",
       "type": "string",
-      "description": "Annotation timestamp"
+      "description": "Annotation timestamp",
+      "description_zh": "完成视觉预标注的时间戳"
     },
     {
       "name": "tags",
+      "label_zh": "客观属性标签列表",
       "type": "list<string>",
-      "description": "Normalized objective attribute tags (e.g., no_people, has_people, has_gps, scene:*, shot:*)"
+      "description": "Normalized objective attribute tags (e.g., no_people, has_people, has_gps, scene:*, shot:*)",
+      "description_zh": "归一化客观属性标签列表，用于多维度组合筛选"
     }
   ]
 }

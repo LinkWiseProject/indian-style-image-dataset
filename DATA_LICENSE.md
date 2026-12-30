@@ -1,4 +1,8 @@
-# Data Licensing & Attribution (India Demo)
+<p align="center"><b>English</b> &nbsp;|&nbsp; <a href="DATA_LICENSE_zh.md">简体中文</a></p>
+
+# Data Licensing & Attribution (Indian Demo)
+
+← [Back to README](README.md)
 
 All images in this repository are sourced from open-licensed public repositories (primarily Wikimedia Commons).
 Because photographs carry different Creative Commons licenses, **this image collection is a multi-license compilation** rather than MIT or CC0 as a whole.

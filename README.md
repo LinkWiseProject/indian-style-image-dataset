@@ -1,16 +1,18 @@
+<p align="center"><b>English</b> &nbsp;|&nbsp; <a href="README_zh.md">简体中文</a></p>
+
 <div align="center">
 
 # Indian Architectural & Cultural Style Image Dataset
 
 High-resolution (>=2048px), open-licensed Indian architectural & cultural style photographs with 48 structured metadata fields and objective attribute tags.
 
-[![Full Scale](https://img.shields.io/badge/Full%20Dataset-29,730%20images%20(%3E%3D2048px)-blue)](DOCS.md)
+[![Full Scale](https://img.shields.io/badge/Full%20Dataset-29%2C730%20images%20%28%3E%3D2048px%29-blue)](DOCS.md)
 [![Demo Included](https://img.shields.io/badge/GitHub%20Demo-25%20samples-brightgreen)](#dataset-tiers)
 [![Code License](https://img.shields.io/badge/Code%20License-MIT-lightgrey)](LICENSE)
 [![Data License](https://img.shields.io/badge/Data%20License-Multi--CC-orange)](DATA_LICENSE.md)
 [![Sister Dataset](https://img.shields.io/badge/Sister%20Repo-British%20Style%20Dataset-purple)](https://github.com/LinkWiseProject/british-style-image-dataset)
 
-**[Visual Preview](#visual-preview)** · **[Dataset Tiers](#dataset-tiers)** · **[Statistics](#statistics--distribution)** · **[Repository Structure](#repository-structure)** · **[Quick Start](#quick-start)** · **[Schema](DOCS.md)** · **[Datasheet](DATASHEET.md)** · **[中文说明](README_zh.md)**
+**[Visual Preview](#visual-preview)** · **[Dataset Tiers](#dataset-tiers)** · **[Statistics](#statistics--distribution)** · **[Repository Structure](#repository-structure)** · **[Quick Start](#quick-start)** · **[Schema](DOCS.md)** · **[Datasheet](DATASHEET.md)** · **[Changelog](CHANGELOG.md)**
 
 </div>
 
@@ -24,7 +26,7 @@ Five primary architectural and cultural styles, 5 curated demo samples per style
 
 ## Updates
 
-- **`2026-12-30`**: Released **v1.0.0** GitHub Demo (`25` showcase samples, SQLite/Parquet/JSONL schema, examples, and full-dataset statistics).
+- **`2026-12-30`**: Released **v1.0.0** GitHub Demo with full bilingual English / Simplified Chinese documentation, localized charts, 25 showcase samples, SQLite/Parquet/JSONL schema, and runnable examples.
 - **Upcoming**: 500-image full-resolution Hugging Face Demo (unmodified >=2048px JPEG bytes in native Parquet shards) — *Coming Soon*.
 
 ## Highlights
@@ -38,7 +40,7 @@ Five primary architectural and cultural styles, 5 curated demo samples per style
 
 | Tier | Images | Image Resolution | Metadata Included | Availability |
 | :--- | ---: | :--- | :--- | :--- |
-| **GitHub Demo (this repo)** | **25** (5 / style) | 1280px lightweight previews (< 10 MiB total) | Matching 25-row SQLite, Parquet & JSONL | Direct `git clone` |
+| **GitHub Demo (this repo)** | **25** (5 / style) | 1280px lightweight previews (~10 MiB total) | Matching 25-row SQLite, Parquet & JSONL | Direct `git clone` |
 | **Hugging Face Demo** | **500** (100 / style) | Original unmodified >=2048px JPEG bytes (~1.1 GiB) | Matching 500-row native Parquet | Coming Soon |
 | **Full Dataset** | **29,730** | Original unmodified >=2048px JPEG bytes (62.17 GiB) | Full SQLite (FTS5 + tags) & Parquet + sharded TAR | Contact via [GitHub Issues](https://github.com/LinkWiseProject/indian-style-image-dataset/issues) |
 
@@ -60,28 +62,27 @@ Five primary architectural and cultural styles, 5 curated demo samples per style
 
 ```text
 indian-style-image-dataset/
-├── README.md                 # Main documentation (English)
-├── README_zh.md              # Chinese documentation
-├── DOCS.md                   # Complete 48-column schema & objective tag dictionary
-├── DATASHEET.md              # Datasheets for Datasets documentation
-├── CHANGELOG.md              # Version history
-├── DATA_LICENSE.md           # Multi-CC image license breakdown & compliance rules
-├── LICENSE                   # MIT license (code & documentation only)
-├── ATTRIBUTION.csv           # Per-image author, license, and source URLs (25 demo samples)
-├── schema.json               # Machine-readable column schema
+├── README.md / README_zh.md           # Bilingual main documentation (EN / 简体中文)
+├── DOCS.md / DOCS_zh.md               # Complete 48-column schema & tag dictionary (EN / 简体中文)
+├── DATASHEET.md / DATASHEET_zh.md     # Datasheets for Datasets documentation (EN / 简体中文)
+├── DATA_LICENSE.md / DATA_LICENSE_zh.md # Multi-CC license breakdown & compliance (EN / 简体中文)
+├── CHANGELOG.md / CHANGELOG_zh.md     # Version history (EN / 简体中文)
+├── LICENSE                            # MIT license (code & documentation only)
+├── ATTRIBUTION.csv                    # Per-image author, license, and source URLs (25 samples)
+├── schema.json / schema_zh.json       # Machine-readable column schemas (bilingual & Chinese)
 ├── assets/
-│   ├── preview_grid.jpg      # 5x5 showcase visual grid
-│   └── stats_overview.png    # Full-dataset distribution chart
+│   ├── preview_grid.jpg / preview_grid_zh.jpg     # 5x5 showcase visual grid (EN / 简体中文)
+│   └── stats_overview.png / stats_overview_zh.png # Full-dataset distribution chart (EN / 简体中文)
 ├── demo/
-│   ├── images/<style>/*.jpg  # 25 lightweight 1280px preview photographs
-│   ├── demo.sqlite3          # 25-row SQLite DB (images, image_tags, images_fts, views)
-│   ├── demo_metadata.parquet # 25-row Apache Parquet metadata table
-│   └── demo_metadata.jsonl   # 25-row JSONL metadata mirror
+│   ├── images/<style>/*.jpg           # 25 lightweight 1280px preview photographs
+│   ├── demo.sqlite3                   # 25-row SQLite DB (images, image_tags, images_fts, views)
+│   ├── demo_metadata.parquet          # 25-row Apache Parquet metadata table
+│   └── demo_metadata.jsonl            # 25-row JSONL metadata mirror
 └── examples/
-    ├── README.md             # Usage instructions
-    ├── query_demo.py         # Standard-library SQLite CLI (summary, tags, FTS5 search)
-    ├── load_with_pandas.py   # PyArrow Parquet loading & tag-filtering example
-    └── sql_examples.sql      # Ready-to-run SQL query snippets
+    ├── README.md / README_zh.md       # Usage instructions (EN / 简体中文)
+    ├── query_demo.py                  # Standard-library SQLite CLI (summary, tags, FTS5 search)
+    ├── load_with_pandas.py            # PyArrow Parquet loading & tag-filtering example
+    └── sql_examples.sql               # Ready-to-run SQL query snippets
 ```
 
 ## Annotation Example
@@ -150,7 +151,7 @@ indian-style-image-dataset/
 
 </details>
 
-See [DOCS.md](DOCS.md) for the complete 48-column reference and all 10 objective tag groups.
+See [DOCS.md](DOCS.md) and [schema.json](schema.json) for the complete 48-column reference and all 10 objective tag groups.
 
 ## Quick Start
 

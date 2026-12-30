@@ -1,4 +1,8 @@
+<p align="center"><b>English</b> &nbsp;|&nbsp; <a href="DATASHEET_zh.md">简体中文</a></p>
+
 # Datasheet for Indian Architectural & Cultural Style Image Dataset
+
+← [Back to README](README.md)
 
 Following *Datasheets for Datasets* (Gebru et al., 2021).
 

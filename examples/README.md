@@ -1,4 +1,8 @@
+<p align="center"><b>English</b> &nbsp;|&nbsp; <a href="README_zh.md">简体中文</a></p>
+
 # Usage Examples
+
+← [Back to README](../README.md)
 
 All scripts run out of the box against `demo/demo.sqlite3` or `demo/demo_metadata.parquet`, and work unchanged against the full dataset once acquired.
 
