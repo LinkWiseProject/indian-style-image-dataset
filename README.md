@@ -1,0 +1,206 @@
+<div align="center">
+
+# Indian Architectural & Cultural Style Image Dataset
+
+High-resolution (>=2048px), open-licensed Indian architectural & cultural style photographs with 48 structured metadata fields and objective attribute tags.
+
+[![Full Scale](https://img.shields.io/badge/Full%20Dataset-29,730%20images%20(%3E%3D2048px)-blue)](DOCS.md)
+[![Demo Included](https://img.shields.io/badge/GitHub%20Demo-25%20samples-brightgreen)](#dataset-tiers)
+[![Code License](https://img.shields.io/badge/Code%20License-MIT-lightgrey)](LICENSE)
+[![Data License](https://img.shields.io/badge/Data%20License-Multi--CC-orange)](DATA_LICENSE.md)
+[![Sister Dataset](https://img.shields.io/badge/Sister%20Repo-British%20Style%20Dataset-purple)](https://github.com/LinkWiseProject/british-style-image-dataset)
+
+**[Visual Preview](#visual-preview)** · **[Dataset Tiers](#dataset-tiers)** · **[Statistics](#statistics--distribution)** · **[Repository Structure](#repository-structure)** · **[Quick Start](#quick-start)** · **[Schema](DOCS.md)** · **[Datasheet](DATASHEET.md)** · **[中文说明](README_zh.md)**
+
+</div>
+
+---
+
+## Visual Preview
+
+Five primary architectural and cultural styles, 5 curated demo samples per style (25 samples included in `demo/`):
+
+![Indian Architectural & Cultural Style Image Dataset Preview Grid](assets/preview_grid.jpg)
+
+## Updates
+
+- **`2026-12-30`**: Released **v1.0.0** GitHub Demo (`25` showcase samples, SQLite/Parquet/JSONL schema, examples, and full-dataset statistics).
+- **Upcoming**: 500-image full-resolution Hugging Face Demo (unmodified >=2048px JPEG bytes in native Parquet shards) — *Coming Soon*.
+
+## Highlights
+
+- **Unmodified High-Resolution Photographs**: Every image in the full 29,730-image collection has short edge `>= 2048px` (average `3834 x 2821px`, total `62.17 GiB`). No AI upscaling, cropping, or watermark removal.
+- **48 Structured Metadata Columns + Normalized Tags**: Covers style labels, visual evidence, English captions, framing/shot/angle/lighting/weather, color palette, props, model aesthetic & style-fit scores (3-5), perceptual hashes, GPS, and per-image CC attribution.
+- **Objective Attribute Filtering**: Replaces opaque tier buckets with explicit fields and tags (`no_people`, `has_people`, `crowd_or_uncounted`, `face_detector_flagged`, `people_uncertain_identifiability`, `geo:source_record`, `geo:gps_in_country`, `geo:metadata_only`, `has_gps`).
+- **Deduplicated & Traceable**: Exact SHA-256 and perceptual hash (`phash`/`dhash`) deduplication across the full corpus; every sample retains per-image Creative Commons attribution metadata.
+
+## Dataset Tiers
+
+| Tier | Images | Image Resolution | Metadata Included | Availability |
+| :--- | ---: | :--- | :--- | :--- |
+| **GitHub Demo (this repo)** | **25** (5 / style) | 1280px lightweight previews (< 10 MiB total) | Matching 25-row SQLite, Parquet & JSONL | Direct `git clone` |
+| **Hugging Face Demo** | **500** (100 / style) | Original unmodified >=2048px JPEG bytes (~1.1 GiB) | Matching 500-row native Parquet | Coming Soon |
+| **Full Dataset** | **29,730** | Original unmodified >=2048px JPEG bytes (62.17 GiB) | Full SQLite (FTS5 + tags) & Parquet + sharded TAR | Contact via [GitHub Issues](https://github.com/LinkWiseProject/indian-style-image-dataset/issues) |
+
+> Note: This repository intentionally distributes only the 25-sample demo metadata and does not expose full-dataset source URL dumps.
+
+## Statistics & Distribution
+
+![Full Dataset Statistics Overview](assets/stats_overview.png)
+
+| Primary Style | Full Count | No People | Has People | Aesthetic >=4 | Has GPS | Volume (GiB) | Scope |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `Contemporary_Indian` | 2,429 | 1,250 | 1,179 | 426 | 1,203 | 4.49 | Modern Indian architecture, urban transit, residential/civic buildings, bridges, and contemporary interiors |
+| `Dravidian` | 6,502 | 4,491 | 2,011 | 2,560 | 3,509 | 15.12 | South Indian temple architecture, gopurams, mandapas, vimanas, and carved stone iconography |
+| `Mughal` | 6,413 | 3,381 | 3,032 | 3,083 | 2,249 | 11.16 | Indo-Islamic domes, pointed arches, red sandstone and white marble monuments, charbagh gardens |
+| `Rajasthani` | 4,244 | 2,957 | 1,287 | 2,174 | 1,280 | 8.03 | Rajput forts, havelis, jharokha balconies, chhatris, stepwells, and painted courtyards |
+| `Vernacular_Craft` | 10,142 | 9,147 | 995 | 2,819 | 5,158 | 23.38 | Regional traditional architecture, local craftwork, woodwork, textiles, and heritage details |
+
+## Repository Structure
+
+```text
+indian-style-image-dataset/
+├── README.md                 # Main documentation (English)
+├── README_zh.md              # Chinese documentation
+├── DOCS.md                   # Complete 48-column schema & objective tag dictionary
+├── DATASHEET.md              # Datasheets for Datasets documentation
+├── CHANGELOG.md              # Version history
+├── DATA_LICENSE.md           # Multi-CC image license breakdown & compliance rules
+├── LICENSE                   # MIT license (code & documentation only)
+├── ATTRIBUTION.csv           # Per-image author, license, and source URLs (25 demo samples)
+├── schema.json               # Machine-readable column schema
+├── assets/
+│   ├── preview_grid.jpg      # 5x5 showcase visual grid
+│   └── stats_overview.png    # Full-dataset distribution chart
+├── demo/
+│   ├── images/<style>/*.jpg  # 25 lightweight 1280px preview photographs
+│   ├── demo.sqlite3          # 25-row SQLite DB (images, image_tags, images_fts, views)
+│   ├── demo_metadata.parquet # 25-row Apache Parquet metadata table
+│   └── demo_metadata.jsonl   # 25-row JSONL metadata mirror
+└── examples/
+    ├── README.md             # Usage instructions
+    ├── query_demo.py         # Standard-library SQLite CLI (summary, tags, FTS5 search)
+    ├── load_with_pandas.py   # PyArrow Parquet loading & tag-filtering example
+    └── sql_examples.sql      # Ready-to-run SQL query snippets
+```
+
+## Annotation Example
+
+<details>
+<summary>Click to expand a real metadata record from <code>demo/demo_metadata.jsonl</code></summary>
+
+```json
+{
+  "image_uid": "india:123124186",
+  "country": "india",
+  "primary_style": "Contemporary_Indian",
+  "secondary_styles": [
+    "Vernacular_Craft"
+  ],
+  "width": 3840,
+  "height": 2880,
+  "orientation": "landscape",
+  "has_people": false,
+  "people_count": 0,
+  "people_identifiable": "false",
+  "face_detector_flagged": false,
+  "scene": "interior",
+  "shot": "wide",
+  "angle": "eye_level",
+  "light": "warm_artificial",
+  "weather": "not_observable",
+  "aesthetic": 5,
+  "style_fit": 5,
+  "geo_source": "source_record",
+  "has_gps": true,
+  "license": "CC BY-SA 4.0",
+  "attribution": "Vinayaraj",
+  "subject": "contemporary airport concourse with traditional regional mural painting and glass railing",
+  "caption": "Modern airport interior featuring a curved wall adorned with a colorful traditional regional mural painting above a stairwell.",
+  "style_evidence": [
+    "contemporary public civic interior integrating a large-scale traditional Kerala mural painting into the architectural wall",
+    "regional artistic narrative depicting classical dance, temple festivals, and coastal heritage in modern airport terminal"
+  ],
+  "colors": [
+    "yellow",
+    "white",
+    "brown"
+  ],
+  "tags": [
+    "no_people",
+    "geo:source_record",
+    "has_gps",
+    "country:india",
+    "style:Contemporary_Indian",
+    "secondary_style:Vernacular_Craft",
+    "scene:interior",
+    "shot:wide",
+    "angle:eye_level",
+    "light:warm_artificial",
+    "orient:landscape",
+    "aesthetic:5",
+    "style_fit:5",
+    "color:yellow",
+    "color:white",
+    "color:brown",
+    "license:CC BY-SA 4.0"
+  ]
+}
+```
+
+</details>
+
+See [DOCS.md](DOCS.md) for the complete 48-column reference and all 10 objective tag groups.
+
+## Quick Start
+
+```bash
+git clone https://github.com/LinkWiseProject/indian-style-image-dataset.git
+cd indian-style-image-dataset
+
+# 1. Inspect style summary in demo SQLite DB (Python stdlib only)
+python examples/query_demo.py summary
+
+# 2. List objective tags in the people or geo group
+python examples/query_demo.py tags --group people
+
+# 3. Filter strictly people-free, high-aesthetic samples
+python examples/query_demo.py search --no-people --no-face-flag --min-aesthetic 4 --limit 10
+
+# 4. Full-text search across captions, subjects, and visual evidence (SQLite FTS5)
+python examples/query_demo.py search --fts "stone OR arch OR courtyard"
+
+# 5. Load Parquet metadata with PyArrow
+python examples/load_with_pandas.py
+```
+
+## Supported Tasks
+
+- **Fine-Grained Style Classification**: 5 distinct regional architectural and cultural categories with visual evidence tags.
+- **Style-Aligned Image Generation & LoRA Fine-Tuning**: Unmodified >=2048px originals paired with detailed framing, lighting, weather, and composition captions.
+- **Vision-Language Model (VLM) Fine-Tuning**: 48-field structured scene, color, prop, and photography metadata per image.
+- **Attribute-Constrained & Cross-Modal Retrieval**: Combine FTS5 text queries with `no_people`, `has_gps`, `shot:*`, `light:*`, and `aesthetic:*` filters.
+
+## Licensing, Limitations & Ethics
+
+- **Code & Documentation**: Licensed under [MIT](LICENSE).
+- **Photographs & Annotations**: Distributed as a multi-license Creative Commons compilation; each photograph remains governed by its own CC license listed in [ATTRIBUTION.csv](ATTRIBUTION.csv) and [DATA_LICENSE.md](DATA_LICENSE.md).
+- **AI Pre-Annotations**: Structured fields and captions were produced by vision-language models (Gemma 4 / Gemini) with automated quality screening rather than independent human expert review.
+- **Portrait Screening**: Close-up identifiable portraits were excluded, and objective person/face-detector tags are retained for downstream filtering. See [DATASHEET.md](DATASHEET.md) for full details.
+
+## Related Datasets
+
+- **Sister Repository**: [LinkWiseProject/british-style-image-dataset](https://github.com/LinkWiseProject/british-style-image-dataset)
+
+## Citation
+
+If you reference this dataset schema or demo in research or engineering projects:
+
+```bibtex
+@misc{linkwiseproject2026indianstyle,
+  title        = {Indian Architectural & Cultural Style Image Dataset},
+  author       = {LinkWiseProject},
+  year         = {2026},
+  howpublished = {\url{https://github.com/LinkWiseProject/indian-style-image-dataset}}
+}
+```
