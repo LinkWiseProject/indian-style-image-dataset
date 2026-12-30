@@ -1,0 +1,2 @@
+# Keep GitHub repository listing clean (show license metadata without language dot)
+* linguist-detectable=false
